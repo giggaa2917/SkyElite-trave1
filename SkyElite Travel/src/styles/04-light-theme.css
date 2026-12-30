@@ -1,0 +1,212 @@
+    [data-theme="light"] body {
+      color: #172a35;
+      background-color: #dbe7e6;
+      background-image:
+        radial-gradient(ellipse at 8% 16%, rgba(32, 143, 148, 0.13), transparent 30rem),
+        radial-gradient(ellipse at 88% 24%, rgba(88, 112, 150, 0.09), transparent 34rem),
+        linear-gradient(160deg, #e6eeee 0%, #dbe7e6 52%, #d4e1e0 100%);
+    }
+
+    [data-theme="light"] .glass-panel {
+      background: linear-gradient(145deg, rgba(246, 250, 249, 0.94), rgba(226, 236, 235, 0.9));
+      border-color: rgba(26, 64, 76, 0.14);
+      box-shadow: 0 18px 48px rgba(27, 60, 68, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      color: #172a35;
+    }
+
+    [data-theme="light"] .glass-pill {
+      background: rgba(246, 250, 249, 0.82);
+      border-color: rgba(26, 64, 76, 0.2);
+      box-shadow: 0 8px 24px rgba(27, 60, 68, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    [data-theme="light"] .glass-input {
+      color: #172a35;
+      background: rgba(246, 250, 249, 0.82);
+      border-color: rgba(26, 64, 76, 0.2);
+    }
+
+    [data-theme="light"] .glass-input::placeholder {
+      color: rgba(32, 55, 66, 0.62) !important;
+      opacity: 1;
+    }
+
+    [data-theme="light"] .glass-input:focus {
+      background: #fff;
+      border-color: rgba(8, 127, 140, 0.55);
+      box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.12);
+    }
+
+    [data-theme="light"] .language-switch,
+    [data-theme="light"] .theme-toggle {
+      color: #203742;
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(24, 58, 68, 0.18);
+    }
+
+    [data-theme="light"] .language-switch:hover,
+    [data-theme="light"] .theme-toggle:hover {
+      background: #fff;
+      border-color: rgba(8, 127, 140, 0.5);
+    }
+
+    [data-theme="light"] .language-option {
+      color: rgba(32, 55, 66, 0.58);
+    }
+
+    [data-theme="light"] .language-option[aria-pressed="true"] {
+      color: #07222a;
+    }
+
+    [data-theme="light"] .nav-glass {
+      background: rgba(8, 22, 34, 0.82);
+    }
+
+    [data-theme="light"] .mobile-menu-account,
+    [data-theme="light"] .footer-account {
+      color: #087f8c;
+      border-color: rgba(8, 127, 140, 0.23);
+      background: rgba(8, 127, 140, 0.06);
+    }
+
+    [data-theme="light"] .hero-section {
+      background: #d7e8e8;
+    }
+
+    [data-theme="light"] .contact-form {
+      background: linear-gradient(145deg, rgba(246, 250, 249, 0.94), rgba(225, 236, 235, 0.9));
+    }
+
+    [data-theme="light"] .contact-form label,
+    [data-theme="light"] .contact-location strong {
+      color: #263d47;
+    }
+
+    [data-theme="light"] .contact-form input[aria-invalid="true"],
+    [data-theme="light"] .contact-form textarea[aria-invalid="true"] {
+      border-color: #c62846;
+      box-shadow: 0 0 0 3px rgba(198, 40, 70, 0.1);
+    }
+
+    [data-theme="light"] .field-error,
+    [data-theme="light"] .contact-feedback.is-error {
+      color: #a51f39;
+    }
+
+    [data-theme="light"] .contact-feedback {
+      color: #4a6068;
+    }
+
+    [data-theme="light"] .contact-feedback.is-success {
+      color: #087f8c;
+    }
+
+    [data-theme="light"] .contact-location small {
+      color: rgba(32, 55, 66, 0.68);
+    }
+
+    [data-theme="light"] .contact-email-card {
+      color: #172a35;
+    }
+
+    [data-theme="light"] .contact-email-card small,
+    [data-theme="light"] .contact-arrow {
+      color: rgba(23, 42, 53, 0.64);
+    }
+
+    [data-theme="light"] footer {
+      background: #d5e2e1 !important;
+      border-color: rgba(26, 64, 76, 0.14);
+    }
+
+    [data-theme="light"] #destination-detail-view {
+      background: #dbe7e6;
+    }
+
+    [data-theme="light"] #destination-detail-view .destination-detail-hero [class*="text-white"] {
+      color: #fff !important;
+    }
+
+    [data-theme="light"] #destination-detail-view .destination-detail-hero [class*="bg-white/"] {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    [data-theme="light"] #destination-detail-view .travly-card [class*="text-white"] {
+      color: #fff !important;
+    }
+
+    [data-theme="light"] .text-white {
+      color: #203742 !important;
+    }
+
+    [data-theme="light"] [class*="text-white/"] {
+      color: #526873 !important;
+    }
+
+    [data-theme="light"] .hero-section [class*="text-white"],
+    [data-theme="light"] #navbar-wrapper [class*="text-white"],
+    [data-theme="light"] .travly-card [class*="text-white"] {
+      color: #fff !important;
+    }
+
+    [data-theme="light"] [class*="bg-white/"] {
+      background-color: rgba(24, 58, 68, 0.055) !important;
+    }
+
+    [data-theme="light"] .hero-section [class*="bg-white/"],
+    [data-theme="light"] #navbar-wrapper [class*="bg-white/"],
+    [data-theme="light"] .travly-card [class*="bg-white/"] {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    [data-theme="light"] [class*="border-white/"] {
+      border-color: rgba(24, 58, 68, 0.15) !important;
+    }
+
+    [data-theme="light"] .hero-section [class*="border-white/"],
+    [data-theme="light"] #navbar-wrapper [class*="border-white/"],
+    [data-theme="light"] .travly-card [class*="border-white/"] {
+      border-color: rgba(255, 255, 255, 0.24) !important;
+    }
+
+    [data-theme="light"] .text-turquoise-300,
+    [data-theme="light"] .text-turquoise-200 {
+      color: #087f8c !important;
+    }
+
+    [data-theme="light"] .hero-section .text-turquoise-300,
+    [data-theme="light"] .hero-section .text-turquoise-200,
+    [data-theme="light"] #navbar-wrapper .text-turquoise-300,
+    [data-theme="light"] #destination-detail-view .destination-detail-hero .text-turquoise-300,
+    [data-theme="light"] .travly-card .text-turquoise-300,
+    [data-theme="light"] .travly-card .text-turquoise-200 {
+      color: #67e8f9 !important;
+    }
+
+    [data-theme="light"] .glass-pill.text-turquoise-300,
+    [data-theme="light"] .glass-pill.text-turquoise-200 {
+      color: #087f8c !important;
+    }
+
+    [data-theme="light"] .contact-form .placeholder\:text-white\/45::placeholder,
+    [data-theme="light"] .contact-form .placeholder\:text-white\/50::placeholder {
+      color: rgba(32, 55, 66, 0.54);
+    }
+
+    [data-theme="light"] select option {
+      color: #172a35;
+      background: #fff;
+    }
+
+    [data-theme="light"] .rail-arrow {
+      color: #203742;
+      background: rgba(236, 244, 243, 0.92);
+      border-color: rgba(24, 58, 68, 0.18);
+    }
+
+    [data-theme="light"] .contact-submit {
+      color: #fff;
+      background: #087f8c;
+    }
+
+    [data-theme="light"] .contact-submit:hover {

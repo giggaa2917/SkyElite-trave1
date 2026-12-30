@@ -1,0 +1,123 @@
+    @keyframes preloader-orbit {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes preloader-progress {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(250%); }
+    }
+
+    @keyframes preloader-wordmark-in {
+      from { opacity: 0; transform: translateY(10px); letter-spacing: 0.12em; }
+      to { opacity: 1; transform: translateY(0); letter-spacing: -0.07em; }
+    }
+
+    @keyframes suggestions-in {
+      from { opacity: 0; transform: translateY(-5px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes hero-copy-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes card-arrive {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes mobile-menu-in {
+      from { opacity: 0; transform: translateY(-7px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 700px) {
+      #navbar-wrapper {
+        top: 0.7rem;
+        padding-right: 0.65rem;
+        padding-left: 0.65rem;
+      }
+
+      #navbar-wrapper nav {
+        min-height: 58px;
+      }
+
+      .search-suggestions {
+        max-height: min(330px, 48vh);
+      }
+
+      .filter-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .saved-filter,
+      .reset-filters-btn {
+        min-height: 46px;
+      }
+
+      .theme-toggle,
+      #mobile-menu-btn {
+        width: 40px !important;
+        height: 40px !important;
+        min-height: 40px;
+      }
+
+      .continent-pill,
+      .category-pill {
+        min-height: 42px;
+      }
+
+      .reveal-up {
+        transform: translateY(18px);
+      }
+    }
+
+    @media (max-width: 390px) {
+      #navbar-wrapper nav {
+        padding-right: 0.65rem !important;
+        padding-left: 0.65rem !important;
+      }
+
+      #navbar-wrapper .header-actions {
+        gap: 0.4rem;
+      }
+
+      #navbar-wrapper > nav > a:first-child {
+        gap: 0.4rem;
+        font-size: 1rem;
+      }
+
+      .language-switch {
+        transform: scale(0.94);
+        transform-origin: right center;
+      }
+    }
+
+    #mobile-menu.flex {
+      animation: mobile-menu-in 220ms cubic-bezier(0.2, 0.85, 0.25, 1) both;
+      transform-origin: top center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .preloader-orbit-ring,
+      .preloader-wordmark,
+      .preloader-progress span,
+      .hero-copy,
+      .hero-rail > .travly-card,
+      .search-suggestions,
+      #mobile-menu.flex {
+        animation: none !important;
+      }
+
+      .preloader-orbit-ring {
+        border-top-color: #9af4ed;
+      }
+
+      .language-switch-indicator,
+      .language-option,
+      .nav-cta {
+        transition: none !important;
+      }
+    }

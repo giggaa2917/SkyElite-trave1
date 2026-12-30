@@ -1,0 +1,64 @@
+  <!-- Floating Glass Navbar (Reference Image Inspired) -->
+  <header id="navbar-wrapper" class="fixed top-5 left-0 right-0 z-50 px-4 transition-all duration-500">
+    <nav class="nav-glass max-w-7xl mx-auto glass-pill rounded-full px-4 sm:px-7 py-2.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2 text-white font-bold text-lg tracking-tight group">
+        <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-turquoise-500/40 to-white/30 border border-white/40 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
+          <i data-lucide="compass" class="w-4 h-4 text-white"></i>
+        </span>
+        <span>SkyElite</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="desktop-navigation hidden md:flex items-center gap-6 text-sm font-medium text-white/85">
+        <a href="index.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">მთავარი</a>
+        <a href="destinations.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">ადგილები</a>
+        <a href="experiences.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">ისტორიები</a>
+        <a href="about.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">ჩვენ შესახებ</a>
+        <a href="contact.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">კონტაქტი</a>
+      </div>
+
+      <!-- Compact controls keep the glass bar focused on navigation -->
+      <div class="header-actions flex items-center gap-2 sm:gap-3">
+        <div id="language-switch" class="language-switch" role="group" aria-label="ენის არჩევა">
+          <span class="language-switch-indicator" aria-hidden="true"></span>
+          <button type="button" class="language-option" data-language="ka" aria-pressed="true">KA</button>
+          <button type="button" class="language-option" data-language="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="theme-toggle" type="button" class="theme-toggle" aria-label="თემის შეცვლა">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <a href="contact.html" class="nav-cta hidden sm:inline-flex items-center gap-2">
+          <span>დაგეგმე მოგზაურობა</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <button id="mobile-menu-btn" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-white">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Responsive Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-md mx-auto mt-2.5 glass-panel rounded-3xl p-5 flex-col gap-3 text-sm font-medium">
+      <a href="index.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>მთავარი</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="destinations.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>ადგილები</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="experiences.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>ისტორიები</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="about.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>ჩვენ შესახებ</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="contact.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>კონტაქტი</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <button data-auth-trigger onclick="toggleMobileMenu(); openAuthModal();" class="mobile-menu-account">
+        <i data-lucide="user-round" class="w-4 h-4"></i><span data-auth-label>შესვლა</span>
+      </button>
+    </div>
+  </header>
+

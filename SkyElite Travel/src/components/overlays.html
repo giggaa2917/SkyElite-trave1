@@ -1,0 +1,57 @@
+  <!-- ===================================================================== -->
+  <!-- LOGIN & REGISTRATION MODAL (FRONTEND DEMONSTRATION)                   -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-[70] bg-ocean-950/80 backdrop-blur-xl hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-[32px] max-w-md w-full p-7 sm:p-9 relative shadow-2xl border border-white/25">
+      <button onclick="closeAuthModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-turquoise-300 text-xs font-semibold uppercase tracking-widest">
+        <i data-lucide="compass" class="w-4 h-4"></i> SkyElite-ის წევრობის ბარათი
+      </div>
+
+      <h3 id="auth-title" class="mt-2 text-2xl sm:text-3xl font-bold text-white">კეთილი იყოს თქვენი დაბრუნება</h3>
+      <p id="auth-subtitle" class="mt-1.5 text-xs sm:text-sm text-white/70">შედით, რათა შენახული ადგილები და მარშრუტები შეინახოთ.</p>
+
+      <!-- Demo Mode Notice -->
+      <div class="mt-4 px-3.5 py-2.5 rounded-xl bg-turquoise-400/10 border border-turquoise-300/25 text-[11px] text-turquoise-200 leading-relaxed">
+        <strong>ინტერფეისის დემო რეჟიმი:</strong> ავტორიზაცია დემონსტრაციისთვის ბრაუზერში ლოკალურად მოქმედებს. რეალური ელფოსტა ან პაროლი არ მოწმდება; ფორმატის შემოწმების შემდეგ მონაცემები მიიღება.
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="mt-5 grid grid-cols-2 gap-2 p-1 rounded-full bg-white/5 border border-white/15">
+        <button id="tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-full text-xs font-semibold bg-white text-ocean-950 transition">შესვლა</button>
+        <button id="tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-full text-xs font-semibold text-white/75 hover:text-white transition">ანგარიშის შექმნა</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" novalidate class="mt-5 space-y-4">
+        <div id="name-field-group" class="hidden">
+          <label class="block text-xs font-medium text-white/80 mb-1.5">სრული სახელი</label>
+          <input id="auth-name" type="text" placeholder="Elena Rostova" class="w-full glass-input rounded-2xl px-4 py-3 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-white/80 mb-1.5">ელფოსტის მისამართი</label>
+          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full glass-input rounded-2xl px-4 py-3 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-white/80 mb-1.5">პაროლი</label>
+          <div class="relative">
+            <input id="auth-password" type="password" required placeholder="მინიმუმ 6 სიმბოლო" class="w-full glass-input rounded-2xl px-4 py-3 pr-11 text-sm" />
+            <button type="button" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white">
+              <i id="password-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="auth-error" class="text-xs text-rose-300 font-medium min-h-[16px]"></p>
+
+        <button type="submit" id="auth-submit-btn" class="w-full bg-white text-ocean-950 hover:bg-turquoise-300 font-semibold text-sm py-3.5 rounded-full transition shadow-lg">
+          SkyElite-ში შესვლა
+        </button>
+      </form>
+    </div>
+  </div>
+

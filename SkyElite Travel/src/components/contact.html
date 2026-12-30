@@ -1,0 +1,49 @@
+    <!-- 5. CONTACT -->
+    <section id="contact" class="relative py-20 px-4 sm:px-8 lg:px-14">
+      <div class="contact-layout max-w-7xl mx-auto reveal-up">
+        <div class="contact-copy">
+          <span class="text-xs uppercase tracking-[0.28em] text-turquoise-300 font-semibold">დაგეგმოთ ერთად</span>
+          <h2 class="mt-3 text-3xl sm:text-5xl font-bold text-white leading-tight">შენი შემდეგი ამბავი აქ იწყება.</h2>
+          <p class="mt-4 text-sm sm:text-base text-white/70 leading-relaxed max-w-lg">
+            მოგვწერე დანიშნულებაზე, სეზონზე ან მოგზაურობის იდეაზე. გიპასუხებთ პირადად და დაგეხმარებით შემდეგი ნაბიჯის დაგეგმვაში.
+          </p>
+
+          <a class="contact-email-card glass-panel" href="mailto:contact@skyelite.com">
+            <span class="contact-icon"><i data-lucide="mail"></i></span>
+            <span><small>ელფოსტა</small><strong>contact@skyelite.com</strong></span>
+            <i data-lucide="arrow-up-right" class="contact-arrow"></i>
+          </a>
+          <div class="contact-location">
+            <i data-lucide="map-pin"></i>
+            <span><strong>თბილისი, საქართველო</strong><small>მოგზაურობის დაგეგმვა მსოფლიოს მასშტაბით</small></span>
+          </div>
+        </div>
+
+        <form id="contact-form" class="contact-form glass-panel" novalidate onsubmit="handleContactSubmit(event)">
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="text-xs uppercase tracking-[0.2em] text-turquoise-300 font-semibold">დაგვიკავშირდი</span>
+              <h3 class="mt-1 text-xl sm:text-2xl font-semibold text-white">მოგვიყევი შენი გეგმის შესახებ</h3>
+            </div>
+            <i data-lucide="send" class="w-5 h-5 text-turquoise-300 shrink-0"></i>
+          </div>
+          <label for="contact-name">შენი სახელი</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required aria-invalid="false" aria-describedby="contact-name-error" placeholder="სახელი" class="glass-input rounded-xl px-4 py-3 text-sm" />
+          <p id="contact-name-error" class="field-error" aria-live="polite" hidden></p>
+          <label for="contact-reply">ელფოსტა პასუხისთვის</label>
+          <input id="contact-reply" name="email" type="email" autocomplete="email" maxlength="254" required aria-invalid="false" aria-describedby="contact-reply-error" placeholder="you@example.com" class="glass-input rounded-xl px-4 py-3 text-sm" />
+          <p id="contact-reply-error" class="field-error" aria-live="polite" hidden></p>
+          <label for="contact-phone">ტელეფონი (არასავალდებულო)</label>
+          <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" aria-invalid="false" aria-describedby="contact-phone-error" placeholder="+995 555 123 456" class="glass-input rounded-xl px-4 py-3 text-sm" />
+          <p id="contact-phone-error" class="field-error" aria-live="polite" hidden></p>
+          <label for="contact-message">სად გინდა წასვლა?</label>
+          <textarea id="contact-message" name="message" rows="3" minlength="10" maxlength="2000" required aria-invalid="false" aria-describedby="contact-message-error" placeholder="მოგზაურობის იდეა, თარიღები ან უბრალოდ გამარჯობა..." class="glass-input rounded-xl px-4 py-3 text-sm resize-y"></textarea>
+          <p id="contact-message-error" class="field-error" aria-live="polite" hidden></p>
+          <button type="submit" class="contact-submit">
+            <span>მოგვწერე</span><i data-lucide="arrow-right"></i>
+          </button>
+          <p id="contact-feedback" class="contact-feedback" aria-live="polite">ფორმა გახსნის შენს ელფოსტის აპს გასაგზავნი წერილის მზა მონახაზით.</p>
+        </form>
+      </div>
+    </section>
+

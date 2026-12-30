@@ -1,0 +1,51 @@
+    <!-- 3. EDITORIAL TRAVEL INSPIRATION STORIES -->
+    <section id="stories" class="relative py-20 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto">
+      <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-turquoise-300 font-semibold">SkyElite ჟურნალი</span>
+          <h2 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-white">სამოგზაურო ისტორიები</h2>
+        </div>
+        <p class="text-sm text-white/70 max-w-md">რეპორტაჟები, მშვიდი მოგზაურობის მარშრუტები და ვიზუალური ესეები ჩვენი კორესპონდენტებიდან.</p>
+      </div>
+
+      <div class="reveal-up grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Featured Large Story -->
+        <article onclick="openDestinationById('dolomites')" class="lg:col-span-7 travly-card min-h-[420px] flex flex-col justify-end p-7 sm:p-9 group">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=80" alt="Dolomites Golden Hour" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/45 to-transparent"></div>
+          <div class="relative z-10">
+            <span class="px-3 py-1 rounded-full glass-pill text-xs font-medium text-turquoise-300">ალპური ქრონიკები • 6 წუთი</span>
+            <h3 class="mt-4 text-2xl sm:text-3xl font-bold text-white leading-snug">დილა დოლომიტის კირქვის მწვერვალებზე</h3>
+            <p class="mt-2.5 text-sm text-white/80 max-w-xl">როგორ აქცევს მზის ამოსვლა ჩრდილოეთ იტალიის კირქვის მწვერვალებს ევროპის ყველაზე დრამატულ მთის სცენად.</p>
+            <div class="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-white group-hover:text-turquoise-300 transition">
+              <span>დოლომიტების გზამკვლევი</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </article>
+
+        <!-- Two Stacked Stories -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <article onclick="openDestinationById('kyoto')" class="travly-card flex-1 min-h-[198px] flex flex-col justify-end p-6 group">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80" alt="Kyoto Torii Gates" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/50 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="text-[11px] uppercase tracking-widest text-turquoise-300 font-semibold">მყუდრო კულტურა</span>
+              <h3 class="mt-1 text-xl font-bold text-white">ფუშიმი ინარის დილა კიოტოში</h3>
+              <p class="mt-1.5 text-xs text-white/75">მოვლილი ბაღები და ფარნებით განათებული ხეები ქალაქის გაღვიძებამდე.</p>
+            </div>
+          </article>
+
+          <article onclick="openDestinationById('norwegian-fjords')" class="travly-card flex-1 min-h-[198px] flex flex-col justify-end p-6 group">
+            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=80" alt="Norwegian Fjords" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ocean-950 via-ocean-950/50 to-transparent"></div>
+            <div class="relative z-10">
+              <span class="text-[11px] uppercase tracking-widest text-turquoise-300 font-semibold">ჩრდილოეთის წყლები</span>
+              <h3 class="mt-1 text-xl font-bold text-white">გეირანგერფიორდის მშრალი სიჩუმე</h3>
+              <p class="mt-1.5 text-xs text-white/75">ნორვეგიის იუნესკოს წყლებზე ათასმეტრიან ჩანჩქერებთან მიცურვა.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+

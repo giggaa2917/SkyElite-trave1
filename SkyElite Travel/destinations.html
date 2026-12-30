@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations | SkyElite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/destinations.js"></script>
+</head>
+<body data-page="destinations" class="antialiased selection:bg-turquoise-400/30 selection:text-white">
+
+  <!-- Desktop Ambient Cursor Glow -->
+  <div id="cursor-glow" class="hidden md:block opacity-0"></div>
+
+  <!-- Cinematic branded loader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-orbit" aria-hidden="true">
+      <span class="preloader-orbit-ring"></span>
+      <span class="preloader-orbit-core"><i data-lucide="compass"></i></span>
+    </div>
+    <p class="preloader-wordmark">SkyElite</p>
+    <p class="preloader-tagline">მოგზაურობა, რომელიც გახსოვს</p>
+    <div class="preloader-progress" aria-hidden="true"><span></span></div>
+    <span class="preloader-coordinate">JOURNEYS / 01</span>
+  </div>
+
+  <!-- Floating Glass Navbar (Reference Image Inspired) -->
+  <header id="navbar-wrapper" class="fixed top-5 left-0 right-0 z-50 px-4 transition-all duration-500">
+    <nav class="nav-glass max-w-7xl mx-auto glass-pill rounded-full px-4 sm:px-7 py-2.5 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-2 text-white font-bold text-lg tracking-tight group">
+        <span class="w-7 h-7 rounded-full bg-gradient-to-tr from-turquoise-500/40 to-white/30 border border-white/40 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
+          <i data-lucide="compass" class="w-4 h-4 text-white"></i>
+        </span>
+        <span>SkyElite</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="desktop-navigation hidden md:flex items-center gap-6 text-sm font-medium text-white/85">
+        <a href="index.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">მთავარი</a>
+        <a href="destinations.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">ადგილები</a>
+        <a href="experiences.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">ისტორიები</a>
+        <a href="about.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">ჩვენ შესახებ</a>
+        <a href="contact.html" class="hover:text-white transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-turquoise-300 hover:after:w-full after:transition-all">კონტაქტი</a>
+      </div>
+
+      <!-- Compact controls keep the glass bar focused on navigation -->
+      <div class="header-actions flex items-center gap-2 sm:gap-3">
+        <div id="language-switch" class="language-switch" role="group" aria-label="ენის არჩევა">
+          <span class="language-switch-indicator" aria-hidden="true"></span>
+          <button type="button" class="language-option" data-language="ka" aria-pressed="true">KA</button>
+          <button type="button" class="language-option" data-language="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="theme-toggle" type="button" class="theme-toggle" aria-label="თემის შეცვლა">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <a href="contact.html" class="nav-cta hidden sm:inline-flex items-center gap-2">
+          <span>დაგეგმე მოგზაურობა</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <button id="mobile-menu-btn" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-white">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Responsive Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden max-w-md mx-auto mt-2.5 glass-panel rounded-3xl p-5 flex-col gap-3 text-sm font-medium">
+      <a href="index.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>მთავარი</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="destinations.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>ადგილები</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="experiences.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>ისტორიები</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="about.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>ჩვენ შესახებ</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <a href="contact.html" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-xl hover:bg-white/10 flex items-center justify-between">
+        <span>კონტაქტი</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-white/60"></i>
+      </a>
+      <button data-auth-trigger onclick="toggleMobileMenu(); openAuthModal();" class="mobile-menu-account">
+        <i data-lucide="user-round" class="w-4 h-4"></i><span data-auth-label>შესვლა</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main id="main-experience">
+    <!-- 2. DESTINATION EXPLORER SECTION -->
+    <section id="explorer" class="relative py-24 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto">
+      <!-- Ambient Decorative Orb -->
+      <div class="absolute -top-10 left-1/4 w-96 h-96 bg-turquoise-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-turquoise-300 font-semibold">გლობალური კოლექცია</span>
+          <h2 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-white">აღმოაჩინე დანიშნულებები</h2>
+          <p class="mt-3 text-white/70 max-w-2xl text-sm sm:text-base">
+            ფილტრი გაუკეთე კონტინენტებს, ლანდშაფტებს და სამოგზაურო სტილებს — ან მოძებნე ქალაქის, ქვეყნის ან გამოცდილების მიხედვით.
+          </p>
+        </div>
+
+        <!-- Live Result Counter -->
+        <div class="glass-panel px-4 py-2.5 rounded-2xl inline-flex items-center gap-3 self-start lg:self-end">
+          <i data-lucide="globe" class="w-4 h-4 text-turquoise-300"></i>
+          <span class="text-xs sm:text-sm text-white/85"><strong id="result-count" class="text-white">0</strong> <span id="result-count-label">კურირებული ადგილი</span></span>
+        </div>
+      </div>
+
+      <!-- Glass Control Deck: Search, Continent, Country & Sort -->
+      <div class="reveal-up glass-panel rounded-3xl p-4 sm:p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+          <!-- Search Bar -->
+          <div class="md:col-span-5 relative search-field">
+            <i data-lucide="search" class="w-4 h-4 text-white/55 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="search-input"
+              type="search"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="search-suggestions"
+              aria-expanded="false"
+              aria-label="მოძებნე დანიშნულება"
+              placeholder="მოძებნე Kyoto, Paris, Bali, ღამის მხარე..."
+              class="w-full glass-input rounded-2xl pl-11 pr-10 py-3 text-sm placeholder:text-white/45"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" aria-label="ძიების გასუფთავება" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="search-suggestions" class="search-suggestions hidden" role="group" aria-label="შემოთავაზებული მიმართულებები"></div>
+          </div>
+
+          <!-- Country Filter Dropdown -->
+          <div class="md:col-span-4 relative">
+            <i data-lucide="map-pin" class="w-4 h-4 text-turquoise-300 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <select id="country-select" class="w-full glass-input rounded-2xl pl-11 pr-8 py-3 text-sm appearance-none cursor-pointer">
+              <option value="ALL" class="bg-ocean-900 text-white">ყველა ქვეყანა</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-white/55 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+
+          <!-- Sort Selector -->
+          <div class="md:col-span-3 relative">
+            <i data-lucide="arrow-up-down" class="w-4 h-4 text-turquoise-300 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <select id="sort-select" class="w-full glass-input rounded-2xl pl-11 pr-8 py-3 text-sm appearance-none cursor-pointer">
+              <option value="popular" class="bg-ocean-900 text-white">დალაგება: პოპულარობით</option>
+              <option value="rating" class="bg-ocean-900 text-white">დალაგება: რეიტინგით</option>
+              <option value="alpha" class="bg-ocean-900 text-white">დალაგება: ანბანურად</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-white/55 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Continent Tabs -->
+        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div id="continent-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button data-continent="ALL" class="continent-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-ocean-950 transition">            ყველა რეგიონი</button>
+            <button data-continent="Asia" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">აზია</button>
+            <button data-continent="Europe" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">ევროპა</button>
+            <button data-continent="America" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">ამერიკა</button>
+            <button data-continent="Africa" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">აფრიკა</button>
+          </div>
+
+          <div class="filter-actions">
+            <button id="saved-count-btn" type="button" onclick="filterBySaved()" title="შენახული ადგილები" aria-pressed="false" class="saved-filter">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              <span>შენახული ადგილები</span>
+              <strong id="saved-badge">0</strong>
+            </button>
+            <button onclick="resetAllFilters()" class="reset-filters-btn">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>ფილტრების გაწმენდა</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category & Collection Filter Pills -->
+        <div id="category-filters" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-category="ALL" class="category-pill active px-3.5 py-1.5 rounded-xl text-xs font-medium bg-turquoise-400/25 border border-turquoise-300/60 text-white transition">ყველა სტილი</button>
+          <button data-category="Popular" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">პოპულარული</button>
+          <button data-category="Trending" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ტრენდული</button>
+          <button data-category="After Dark" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ღამის მხარე</button>
+          <button data-category="Nature" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ბუნება</button>
+          <button data-category="Beaches" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">პლაჟები</button>
+          <button data-category="Mountains" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">მთები</button>
+          <button data-category="Cities" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ქალაქები</button>
+          <button data-category="Cultural" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">კულტურული</button>
+        </div>
+      </div>
+
+      <div class="rail-shell destination-shell">
+        <div id="explorer-grid" class="destination-rail explorer-rail" aria-label="კურირებული მიმართულებები">
+          <!-- Cards injected dynamically -->
+        </div>
+        <div class="rail-controls">
+          <button type="button" class="rail-arrow" aria-label="წინა ადგილები" onclick="scrollRail('explorer-grid', -1)"><i data-lucide="arrow-left"></i></button>
+          <button type="button" class="rail-arrow" aria-label="შემდეგი ადგილები" onclick="scrollRail('explorer-grid', 1)"><i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden glass-panel rounded-3xl p-12 text-center my-6">
+        <div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="compass" class="w-7 h-7 text-turquoise-300"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-white">შესატყვისი დანიშნულება ვერ მოიძებნა</h3>
+        <p class="mt-2 text-sm text-white/70 max-w-md mx-auto">ცადეთ ძიების ტერმინის გასუფთავება ან სხვა კონტინენტის/კატეგორიის არჩევა.</p>
+        <button onclick="resetAllFilters()" class="mt-5 glass-btn px-6 py-2.5 rounded-full text-sm font-medium text-white">
+          ყველა დანიშნულება
+        </button>
+      </div>
+
+    </section>
+
+
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="border-t border-white/10 bg-ocean-950/95 pt-16 pb-12 px-4 sm:px-8 lg:px-14">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div class="lg:col-span-4">
+        <a href="index.html" class="flex items-center gap-2.5 text-white font-bold text-xl">
+          <span class="w-8 h-8 rounded-full bg-white/10 border border-white/30 flex items-center justify-center">
+            <i data-lucide="compass" class="w-4 h-4 text-turquoise-300"></i>
+          </span>
+          <span>SkyElite</span>
+        </a>
+        <p class="mt-4 text-sm text-white/65 leading-relaxed max-w-sm">
+          რედაქციული სამოგზაურო გზამკვლევი 12 განსაკუთრებული მიმართულებით — დღის სინათლიდან ქალაქის ღამის რიტმამდე.
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="mailto:contact@skyelite.com" aria-label="მოგვწერე ელფოსტაზე" class="w-9 h-9 rounded-full glass-btn flex items-center justify-center text-white/80 hover:text-white">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+          <button data-auth-trigger onclick="openAuthModal()" class="footer-account">
+            <i data-lucide="user-round" class="w-4 h-4"></i><span data-auth-label>სამოგზაურო პროფილი</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-white">ნავიგაცია</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/65">
+          <li><a href="index.html" class="hover:text-turquoise-300 transition">მთავარი</a></li>
+          <li><a href="destinations.html" class="hover:text-turquoise-300 transition">დანიშნულებები</a></li>
+          <li><a href="destinations.html?category=After%20Dark" class="hover:text-turquoise-300 transition">ღამის მხარე</a></li>
+          <li><a href="experiences.html" class="hover:text-turquoise-300 transition">ისტორიები</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-white">რეგიონები</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/65">
+          <li><a href="destinations.html?continent=Asia" class="hover:text-turquoise-300 transition">აზია და ინდოეთის ოკეანე</a></li>
+          <li><a href="destinations.html?continent=Europe" class="hover:text-turquoise-300 transition">ევროპული ალპები და სანაპიროები</a></li>
+          <li><a href="destinations.html?continent=America" class="hover:text-turquoise-300 transition">ამერიკა</a></li>
+          <li><a href="destinations.html?continent=Africa" class="hover:text-turquoise-300 transition">აფრიკა და საფარი</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h4 class="text-xs font-semibold uppercase tracking-widest text-white">კონსიერჟის სერვისი</h4>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/65">
+          <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-turquoise-300"></i><a href="mailto:contact@skyelite.com" class="hover:text-turquoise-300 transition">contact@skyelite.com</a></li>
+          <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-turquoise-300"></i> თბილისი, საქართველო</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+      <p>© 2026 SkyElite. ყველა უფლება დაცულია.</p>
+      <div class="flex items-center gap-6">
+        <a href="about.html#why-skyelite" class="hover:text-white transition">კონფიდენციალურობა</a>
+        <a href="about.html#why-skyelite" class="hover:text-white transition">მომსახურების პირობები</a>
+        <a href="about.html#why-skyelite" class="hover:text-white transition">რედაქციული სტანდარტები</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIN & REGISTRATION MODAL (FRONTEND DEMONSTRATION)                   -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-[70] bg-ocean-950/80 backdrop-blur-xl hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-[32px] max-w-md w-full p-7 sm:p-9 relative shadow-2xl border border-white/25">
+      <button onclick="closeAuthModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-turquoise-300 text-xs font-semibold uppercase tracking-widest">
+        <i data-lucide="compass" class="w-4 h-4"></i> SkyElite-ის წევრობის ბარათი
+      </div>
+
+      <h3 id="auth-title" class="mt-2 text-2xl sm:text-3xl font-bold text-white">კეთილი იყოს თქვენი დაბრუნება</h3>
+      <p id="auth-subtitle" class="mt-1.5 text-xs sm:text-sm text-white/70">შედით, რათა შენახული ადგილები და მარშრუტები შეინახოთ.</p>
+
+      <!-- Demo Mode Notice -->
+      <div class="mt-4 px-3.5 py-2.5 rounded-xl bg-turquoise-400/10 border border-turquoise-300/25 text-[11px] text-turquoise-200 leading-relaxed">
+        <strong>ინტერფეისის დემო რეჟიმი:</strong> ავტორიზაცია დემონსტრაციისთვის ბრაუზერში ლოკალურად მოქმედებს. რეალური ელფოსტა ან პაროლი არ მოწმდება; ფორმატის შემოწმების შემდეგ მონაცემები მიიღება.
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="mt-5 grid grid-cols-2 gap-2 p-1 rounded-full bg-white/5 border border-white/15">
+        <button id="tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-full text-xs font-semibold bg-white text-ocean-950 transition">შესვლა</button>
+        <button id="tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-full text-xs font-semibold text-white/75 hover:text-white transition">ანგარიშის შექმნა</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" novalidate class="mt-5 space-y-4">
+        <div id="name-field-group" class="hidden">
+          <label class="block text-xs font-medium text-white/80 mb-1.5">სრული სახელი</label>
+          <input id="auth-name" type="text" placeholder="Elena Rostova" class="w-full glass-input rounded-2xl px-4 py-3 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-white/80 mb-1.5">ელფოსტის მისამართი</label>
+          <input id="auth-email" type="email" required placeholder="you@example.com" class="w-full glass-input rounded-2xl px-4 py-3 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-white/80 mb-1.5">პაროლი</label>
+          <div class="relative">
+            <input id="auth-password" type="password" required placeholder="მინიმუმ 6 სიმბოლო" class="w-full glass-input rounded-2xl px-4 py-3 pr-11 text-sm" />
+            <button type="button" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white">
+              <i id="password-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="auth-error" class="text-xs text-rose-300 font-medium min-h-[16px]"></p>
+
+        <button type="submit" id="auth-submit-btn" class="w-full bg-white text-ocean-950 hover:bg-turquoise-300 font-semibold text-sm py-3.5 rounded-full transition shadow-lg">
+          SkyElite-ში შესვლა
+        </button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

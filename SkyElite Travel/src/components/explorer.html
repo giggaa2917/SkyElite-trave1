@@ -1,0 +1,125 @@
+    <!-- 2. DESTINATION EXPLORER SECTION -->
+    <section id="explorer" class="relative py-24 px-4 sm:px-8 lg:px-14 max-w-7xl mx-auto">
+      <!-- Ambient Decorative Orb -->
+      <div class="absolute -top-10 left-1/4 w-96 h-96 bg-turquoise-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.28em] text-turquoise-300 font-semibold">გლობალური კოლექცია</span>
+          <h2 class="mt-2 text-3xl sm:text-5xl font-bold tracking-tight text-white">აღმოაჩინე დანიშნულებები</h2>
+          <p class="mt-3 text-white/70 max-w-2xl text-sm sm:text-base">
+            ფილტრი გაუკეთე კონტინენტებს, ლანდშაფტებს და სამოგზაურო სტილებს — ან მოძებნე ქალაქის, ქვეყნის ან გამოცდილების მიხედვით.
+          </p>
+        </div>
+
+        <!-- Live Result Counter -->
+        <div class="glass-panel px-4 py-2.5 rounded-2xl inline-flex items-center gap-3 self-start lg:self-end">
+          <i data-lucide="globe" class="w-4 h-4 text-turquoise-300"></i>
+          <span class="text-xs sm:text-sm text-white/85"><strong id="result-count" class="text-white">0</strong> <span id="result-count-label">კურირებული ადგილი</span></span>
+        </div>
+      </div>
+
+      <!-- Glass Control Deck: Search, Continent, Country & Sort -->
+      <div class="reveal-up glass-panel rounded-3xl p-4 sm:p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+          <!-- Search Bar -->
+          <div class="md:col-span-5 relative search-field">
+            <i data-lucide="search" class="w-4 h-4 text-white/55 absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="search-input"
+              type="search"
+              autocomplete="off"
+              aria-autocomplete="list"
+              aria-controls="search-suggestions"
+              aria-expanded="false"
+              aria-label="მოძებნე დანიშნულება"
+              placeholder="მოძებნე Kyoto, Paris, Bali, ღამის მხარე..."
+              class="w-full glass-input rounded-2xl pl-11 pr-10 py-3 text-sm placeholder:text-white/45"
+            />
+            <button id="clear-search-btn" onclick="clearSearch()" aria-label="ძიების გასუფთავება" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-white/50 hover:text-white">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="search-suggestions" class="search-suggestions hidden" role="group" aria-label="შემოთავაზებული მიმართულებები"></div>
+          </div>
+
+          <!-- Country Filter Dropdown -->
+          <div class="md:col-span-4 relative">
+            <i data-lucide="map-pin" class="w-4 h-4 text-turquoise-300 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <select id="country-select" class="w-full glass-input rounded-2xl pl-11 pr-8 py-3 text-sm appearance-none cursor-pointer">
+              <option value="ALL" class="bg-ocean-900 text-white">ყველა ქვეყანა</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-white/55 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+
+          <!-- Sort Selector -->
+          <div class="md:col-span-3 relative">
+            <i data-lucide="arrow-up-down" class="w-4 h-4 text-turquoise-300 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <select id="sort-select" class="w-full glass-input rounded-2xl pl-11 pr-8 py-3 text-sm appearance-none cursor-pointer">
+              <option value="popular" class="bg-ocean-900 text-white">დალაგება: პოპულარობით</option>
+              <option value="rating" class="bg-ocean-900 text-white">დალაგება: რეიტინგით</option>
+              <option value="alpha" class="bg-ocean-900 text-white">დალაგება: ანბანურად</option>
+            </select>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-white/55 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Continent Tabs -->
+        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div id="continent-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button data-continent="ALL" class="continent-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-ocean-950 transition">            ყველა რეგიონი</button>
+            <button data-continent="Asia" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">აზია</button>
+            <button data-continent="Europe" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">ევროპა</button>
+            <button data-continent="America" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">ამერიკა</button>
+            <button data-continent="Africa" class="continent-pill px-4 py-1.5 rounded-full text-xs font-medium bg-white/10 text-white/80 hover:bg-white/20 border border-white/15 transition">აფრიკა</button>
+          </div>
+
+          <div class="filter-actions">
+            <button id="saved-count-btn" type="button" onclick="filterBySaved()" title="შენახული ადგილები" aria-pressed="false" class="saved-filter">
+              <i data-lucide="heart" class="w-4 h-4"></i>
+              <span>შენახული ადგილები</span>
+              <strong id="saved-badge">0</strong>
+            </button>
+            <button onclick="resetAllFilters()" class="reset-filters-btn">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i><span>ფილტრების გაწმენდა</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category & Collection Filter Pills -->
+        <div id="category-filters" class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-category="ALL" class="category-pill active px-3.5 py-1.5 rounded-xl text-xs font-medium bg-turquoise-400/25 border border-turquoise-300/60 text-white transition">ყველა სტილი</button>
+          <button data-category="Popular" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">პოპულარული</button>
+          <button data-category="Trending" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ტრენდული</button>
+          <button data-category="After Dark" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ღამის მხარე</button>
+          <button data-category="Nature" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ბუნება</button>
+          <button data-category="Beaches" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">პლაჟები</button>
+          <button data-category="Mountains" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">მთები</button>
+          <button data-category="Cities" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">ქალაქები</button>
+          <button data-category="Cultural" class="category-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-white/5 border border-white/15 text-white/75 hover:bg-white/15 transition">კულტურული</button>
+        </div>
+      </div>
+
+      <div class="rail-shell destination-shell">
+        <div id="explorer-grid" class="destination-rail explorer-rail" aria-label="კურირებული მიმართულებები">
+          <!-- Cards injected dynamically -->
+        </div>
+        <div class="rail-controls">
+          <button type="button" class="rail-arrow" aria-label="წინა ადგილები" onclick="scrollRail('explorer-grid', -1)"><i data-lucide="arrow-left"></i></button>
+          <button type="button" class="rail-arrow" aria-label="შემდეგი ადგილები" onclick="scrollRail('explorer-grid', 1)"><i data-lucide="arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden glass-panel rounded-3xl p-12 text-center my-6">
+        <div class="w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="compass" class="w-7 h-7 text-turquoise-300"></i>
+        </div>
+        <h3 class="text-xl font-semibold text-white">შესატყვისი დანიშნულება ვერ მოიძებნა</h3>
+        <p class="mt-2 text-sm text-white/70 max-w-md mx-auto">ცადეთ ძიების ტერმინის გასუფთავება ან სხვა კონტინენტის/კატეგორიის არჩევა.</p>
+        <button onclick="resetAllFilters()" class="mt-5 glass-btn px-6 py-2.5 rounded-full text-sm font-medium text-white">
+          ყველა დანიშნულება
+        </button>
+      </div>
+
+    </section>
+

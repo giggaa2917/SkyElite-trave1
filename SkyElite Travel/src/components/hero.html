@@ -1,0 +1,60 @@
+    <!-- 1. HERO SECTION (Reference-Inspired Full-Screen Aerial Lagoon + Staggered Glass Cards) -->
+    <section id="home" class="hero-section relative min-h-screen w-full flex flex-col justify-between pt-28 pb-10 px-4 sm:px-8 lg:px-14 overflow-hidden">
+      <!-- Dynamic Cinematic Aerial Backgrounds -->
+      <div id="hero-bg-primary" class="hero-bg-layer opacity-100 scale-105" style="background-image: url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2200&q=85');"></div>
+      <div id="hero-bg-secondary" class="hero-bg-layer opacity-0 scale-100"></div>
+
+      <!-- Subtle Forest & Deep Ocean Gradient Overlays for Legibility -->
+      <div class="absolute inset-0 bg-gradient-to-b from-ocean-950/45 via-ocean-950/30 to-ocean-950/95 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_22%_45%,transparent_5%,rgba(4,16,25,0.72)_90%)] pointer-events-none"></div>
+
+      <div class="relative z-10 hero-layout max-w-7xl w-full mx-auto my-auto pt-8 sm:pt-12">
+        <div class="hero-copy">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs font-medium tracking-wider uppercase text-turquoise-300 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-turquoise-300 animate-pulse"></span>
+            12 კურირებული მიმართულება • 6 ღამის მარშრუტი
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[5rem] font-bold tracking-tight text-white leading-[1.02] drop-shadow-[0_6px_24px_rgba(0,0,0,0.45)]">
+            მოგზაურობა,<br class="hidden sm:inline" /> რომელიც გრჩება.
+          </h1>
+
+          <p class="mt-5 max-w-xl text-sm sm:text-base lg:text-lg text-white/85 font-normal leading-relaxed drop-shadow">
+            კურირებული ადგილები, ოქროსფერი დღეები და ქალაქები, რომლებიც მზის ჩასვლის შემდეგ იღვიძებს.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="destinations.html" class="glass-btn px-8 py-3.5 rounded-full text-sm font-semibold text-white inline-flex items-center gap-2.5">
+              <span>აღმოაჩინე ადგილები</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4 text-turquoise-300"></i>
+            </a>
+            <a href="destinations.html?category=After%20Dark" class="px-6 py-3.5 rounded-full text-sm font-medium text-white/90 hover:text-white border border-white/25 hover:border-white/55 bg-ocean-950/35 backdrop-blur-md transition inline-flex items-center gap-2">
+              <i data-lucide="moon-star" class="w-4 h-4 text-turquoise-300"></i>
+              <span>ნახე ღამის მხარე</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Signature Staggered 5-Card Floating Showcase (Inspired directly by reference layout) -->
+      <div class="hero-featured relative z-10 max-w-7xl w-full mx-auto mt-12">
+        <div class="flex items-center justify-between mb-4 px-1">
+          <span class="text-xs uppercase tracking-[0.22em] text-white/70 font-medium">რჩეული მიმართულებები</span>
+          <a href="destinations.html" class="text-xs font-medium text-turquoise-300 hover:text-white transition inline-flex items-center gap-1">
+            ყველა ადგილი <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="rail-shell">
+          <div id="hero-cards-grid" class="destination-rail hero-rail">
+          <!-- Populated dynamically via JS with staggered heights matching reference aesthetic -->
+          </div>
+          <div class="rail-controls">
+            <button type="button" class="rail-arrow" aria-label="წინა მიმართულებები" onclick="scrollRail('hero-cards-grid', -1)"><i data-lucide="arrow-left"></i></button>
+            <button type="button" class="rail-arrow" aria-label="შემდეგი მიმართულებები" onclick="scrollRail('hero-cards-grid', 1)"><i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
